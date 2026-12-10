@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>AsthmaCare – Heute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div>
+      <h1 class="topbar__title">Guten Tag, Laura</h1>
+      <p class="topbar__sub">Mi, 15. April 2026 · Zürich</p>
+    </div>
+    <a class="avatar" href="#/profil" aria-label="Profil">LM</a>
+  </header>
+
+  <!-- Wochenleiste: roter Punkt = Tag mit kritischem Wert -->
+  <nav class="weekstrip" aria-label="Tag wählen">
+    <button class="weekstrip__day has-critical">Do<b>9</b></button>
+    <button class="weekstrip__day">Fr<b>10</b></button>
+    <button class="weekstrip__day">Sa<b>11</b></button>
+    <button class="weekstrip__day">So<b>12</b></button>
+    <button class="weekstrip__day has-critical">Mo<b>13</b></button>
+    <button class="weekstrip__day has-critical">Di<b>14</b></button>
+    <button class="weekstrip__day is-active has-critical" aria-current="date">Heute<b>15</b></button>
+  </nav>
+
+  <!-- Überblick: jede Kachel öffnet ihre Detailansicht -->
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">Überblick</h2>
+      <a class="section__link" href="#/protokoll">Alle Einträge</a>
+    </div>
+
+    <div class="tiles">
+
+      <a class="tile is-critical" href="detail-husten.html">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          Husten <span class="pro-tag">PRO</span>
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value">22 <small>×</small></span>
+        <span class="tile__meta"><span class="flag">kritisch</span> · ▲ 47 %</span>
+      </a>
+
+      <a class="tile is-critical" href="#/detail/pollen">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20l9-9"/></svg>
+          Pollen
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value tile__value--text">Birke stark</span>
+        <span class="tile__meta"><span class="flag">kritisch</span> · 280 /m³</span>
+      </a>
+
+      <a class="tile" href="#/detail/wetter">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          Wetter
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value">21° <small>/ 10°</small></span>
+        <span class="tile__meta">Luftfeuchtigkeit 45 %</span>
+      </a>
+
+      <a class="tile" href="#/detail/symptome">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          Symptome
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value">4 <small>/ 10</small></span>
+        <span class="tile__meta">Husten, Engegefühl</span>
+      </a>
+
+      <a class="tile" href="detail-medikamente.html">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>
+          Medikamente
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value">3 <small>Hübe</small></span>
+        <span class="tile__meta">Symbicort 2 · Ventolin 1</span>
+      </a>
+
+      <a class="tile" href="#/detail/aktivitaet">
+        <span class="tile__head">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+          Aktivität
+          <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <span class="tile__value">25 <small>min</small></span>
+        <span class="tile__meta">Gehen · 12:20</span>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="section">
+    <a class="btn btn--primary" href="#/erfassen">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Eintrag erfassen
+    </a>
+  </div>
+
+  <p class="disclaimer">AsthmaCare unterstützt die Selbstbeobachtung und ersetzt keine ärztliche Diagnose oder Behandlung.</p>
+
+  <nav class="navbar" aria-label="Hauptnavigation">
+    <a class="navbar__item is-active" href="index.html" aria-current="page">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Heute
+    </a>
+    <a class="navbar__item" href="verlauf.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+      Verlauf
+    </a>
+    <a class="navbar__item" href="detail-husten.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Nacht
+    </a>
+    <a class="navbar__item" href="#/profil">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Profil
+    </a>
+  </nav>
+
+</div>
+</body>
+</html>

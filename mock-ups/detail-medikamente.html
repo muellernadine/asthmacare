@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>AsthmaCare – Medikamente</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar topbar--detail">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Heute</a>
+  </header>
+  <div style="padding:0 16px">
+    <h1 class="topbar__title">Medikamente</h1>
+    <p class="topbar__sub">Mi, 15. April 2026</p>
+  </div>
+
+  <!-- Schnell erfassen: − / + pro Medikament -->
+  <section class="card card--flush">
+    <ul class="list">
+      <li>
+        <span class="list__main">Symbicort 200/6<small>Dauermedikament · Hübe</small></span>
+        <span class="stepper">
+          <button class="stepper__btn" aria-label="Einen Hub weniger">−</button>
+          <span class="stepper__value">2</span>
+          <button class="stepper__btn" aria-label="Einen Hub mehr">+</button>
+        </span>
+      </li>
+      <li>
+        <span class="list__main">Ventolin 100 µg<small>Bedarfsmedikament · Hübe</small></span>
+        <span class="stepper">
+          <button class="stepper__btn" aria-label="Einen Hub weniger">−</button>
+          <span class="stepper__value">1</span>
+          <button class="stepper__btn" aria-label="Einen Hub mehr">+</button>
+        </span>
+      </li>
+      <li>
+        <span class="list__main">Cetirizin 10 mg<small>Antiallergikum · Tabletten</small></span>
+        <span class="stepper">
+          <button class="stepper__btn" aria-label="Eine Tablette weniger" disabled>−</button>
+          <span class="stepper__value">0</span>
+          <button class="stepper__btn" aria-label="Eine Tablette mehr">+</button>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card card--flush">
+    <p class="card__title" style="margin:10px 0 0">Heute erfasst</p>
+    <ul class="list">
+      <li><span class="list__time">07:30</span><span class="list__main">Symbicort 200/6</span><span class="list__end">2 Hübe</span></li>
+      <li><span class="list__time">12:50</span><span class="list__main">Ventolin 100 µg</span><span class="list__end">1 Hub</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <p class="card__title">Ventolin – letzte 7 Tage <a class="section__link" href="verlauf.html">Im Verlauf ansehen</a></p>
+    <div class="bars" style="height:70px">
+      <span class="is-muted" style="height:100%"></span><span class="is-muted" style="height:33%"></span><span class="is-muted" style="height:3%"></span>
+      <span class="is-muted" style="height:33%"></span><span class="is-muted" style="height:100%"></span><span class="is-muted" style="height:100%"></span>
+      <span style="height:33%"></span>
+    </div>
+    <div class="bars__axis"><span>Do</span><span>Fr</span><span>Sa</span><span>So</span><span>Mo</span><span>Di</span><span>Mi</span></div>
+  </section>
+
+  <div class="section">
+    <button class="btn btn--secondary">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Medikament hinzufügen
+    </button>
+  </div>
+
+  <p class="disclaimer">Die App dokumentiert Einnahmen und gibt keine Dosierungsempfehlungen.</p>
+
+  <nav class="navbar" aria-label="Hauptnavigation">
+    <a class="navbar__item is-active" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Heute
+    </a>
+    <a class="navbar__item" href="verlauf.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+      Verlauf
+    </a>
+    <a class="navbar__item" href="detail-husten.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Nacht
+    </a>
+    <a class="navbar__item" href="#/profil">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Profil
+    </a>
+  </nav>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>AsthmaCare – Nächtlicher Husten</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar topbar--detail">
+    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Heute</a>
+  </header>
+  <div style="padding:0 16px">
+    <h1 class="topbar__title">Nächtlicher Husten <span class="pro-tag">PRO</span></h1>
+    <p class="topbar__sub">Nacht 14./15. April · 23:10–06:45</p>
+  </div>
+
+  <section class="card">
+    <div class="hero">
+      <span class="hero__value">22</span><span class="hero__unit">Hustenereignisse</span>
+    </div>
+    <p class="hero__sub"><span class="flag">kritisch</span> · 47 % über dem 7-Nächte-Schnitt (Ø 15)</p>
+  </section>
+
+  <section class="card">
+    <p class="card__title">Pro Stunde</p>
+    <div class="bars" aria-label="Hustenereignisse pro Stunde">
+      <span style="height:17%"></span><span style="height:33%"></span><span style="height:50%"></span><span style="height:83%"></span>
+      <span style="height:100%"></span><span style="height:50%"></span><span style="height:17%"></span><span style="height:17%"></span>
+    </div>
+    <div class="bars__axis"><span>23</span><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
+  </section>
+
+  <section class="card">
+    <p class="card__title">Letzte 7 Nächte <a class="section__link" href="verlauf.html">Im Verlauf ansehen</a></p>
+    <div class="bars" style="height:80px">
+      <span class="is-muted" style="height:79%"></span><span class="is-muted" style="height:42%"></span><span class="is-muted" style="height:25%"></span>
+      <span class="is-muted" style="height:54%"></span><span class="is-muted" style="height:71%"></span><span class="is-muted" style="height:100%"></span>
+      <span style="height:92%"></span>
+    </div>
+    <div class="bars__axis"><span>Do</span><span>Fr</span><span>Sa</span><span>So</span><span>Mo</span><span>Di</span><span>Mi</span></div>
+  </section>
+
+  <div class="section">
+    <button class="btn btn--dark">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Nachtaufnahme starten
+    </button>
+  </div>
+
+  <p class="disclaimer">Erkennung mit ResGuard Med (Resmonics AG, im Mockup simuliert). Die Analyse läuft auf dem Gerät, Audiodaten verlassen es nicht. Hustenereignisse werden dokumentiert, nicht medizinisch bewertet.</p>
+
+  <nav class="navbar" aria-label="Hauptnavigation">
+    <a class="navbar__item" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Heute
+    </a>
+    <a class="navbar__item" href="verlauf.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+      Verlauf
+    </a>
+    <a class="navbar__item is-active" href="detail-husten.html" aria-current="page">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Nacht
+    </a>
+    <a class="navbar__item" href="#/profil">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Profil
+    </a>
+  </nav>
+
+</div>
+</body>
+</html>
