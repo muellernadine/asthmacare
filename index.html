@@ -24,7 +24,7 @@
 <div class="app" id="app">
 
   <!-- Inhalt der aktuellen Route (Hash-Routing, NFR-04) -->
-  <main id="view" aria-live="polite"></main>
+  <main id="view" class="view"></main>
 
   <!-- Untere Tab-Leiste (Kap. 3) -->
   <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
@@ -45,6 +45,11 @@
       Profil
     </a>
   </nav>
+
+  <!-- Bottom-Sheets und Dialoge -->
+  <div class="overlay-root" id="overlays"></div>
+  <!-- Kurze Bestätigungen («Gespeichert») -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </div>
 </body>
