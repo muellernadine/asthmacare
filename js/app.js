@@ -1103,6 +1103,36 @@ const VerlaufView = {
       </button>`;
   },
 
+  /** Drei Kennzahlen mit Veränderung zur Vorperiode (FR-36). Basis: Ø Symptomstärke statt Husten. */
+  statsHtml(m) {
+    const st = Data.getPeriodStats(m.v.period, m.v.end);
+    const c = st.cur;
+    if (!c) return "";
+    const vs = { woche: "ggü. Vorw.", monat: "ggü. Vorm." }[m.v.period];
+    const delta = (d, decimals = 0) => {
+      if (m.v.period === "jahr") return "in 52 Wochen";
+      if (d === null || d === undefined) return "ohne Vergleich";
+      const n = decimals ? Math.round(d * 10) / 10 : d;
+      return `${n > 0 ? "▲" : n < 0 ? "▼" : "±"} ${fmt.number(Math.abs(n), Number.isInteger(n) ? 0 : 1)} ${vs}`;
+    };
+    const first = isPro()
+      ? { label: "Ø\u00a0Husten/Nacht", value: fmt.number(Math.round(c.coughAvg)), delta: delta(st.delta.coughAvg) }
+      : { label: "Ø\u00a0Symptomstärke", value: c.symptomAvg === null ? "–" : fmt.number(c.symptomAvg, 1), delta: delta(st.delta.symptomAvg, 1) };
+    const stat = (x) => `<div class="stat"><p class="stat__label">${x.label}</p><p class="stat__value">${x.value}</p><p class="stat__delta">${esc(x.delta)}</p></div>`;
+    return [
+      first,
+      { label: "Symptomtage", value: m.v.period === "jahr" ? fmt.number(c.symptomDays) : `${c.symptomDays} / ${c.daysWithData}`, delta: delta(st.delta.symptomDays) },
+      { label: "Hübe Ventolin", value: fmt.number(c.ventolin), delta: delta(st.delta.ventolin) },
+    ].map(stat).join("");
+  },
+
+  /** Beschreibende Beobachtung aus den Daten des Zeitraums (FR-37) */
+  insightHtml(m) {
+    const o = Data.getObservation(m.v.period, m.v.end, { plan: state.user.plan });
+    const text = esc(o.text).replace(esc(o.highlight), `<b>${esc(o.highlight)}</b>`);
+    return `<p>${text}</p><p class="insight__note">${esc(Data.TEXTS.observationNote)}</p>`;
+  },
+
   chipsHtml(m) {
     return Data.FEATURES.map((f) => {
       const locked = f.key === "husten" && !isPro();
@@ -1118,10 +1148,8 @@ const VerlaufView = {
     const m = this.model();
     const seg = (key, label) => `<input type="radio" name="period" id="p-${key}" value="${key}" ${m.v.period === key ? "checked" : ""}><label for="p-${key}">${label}</label>`;
     return `
-      <header class="topbar"><div>
-        <h1 class="topbar__title">Verlauf</h1>
-        <p class="topbar__sub">Zusammenhänge über die Zeit erkennen</p>
-      </div></header>
+      <header class="topbar"><div><h1 class="topbar__title">Verlauf</h1></div></header>
+      <span class="verlauf-marker" hidden></span>
 
       <div class="segmented" role="radiogroup" aria-label="Zeitraum">
         ${seg("jahr", "Jahr")}${seg("monat", "Monat")}${seg("woche", "Woche")}
@@ -1138,12 +1166,11 @@ const VerlaufView = {
         <div class="chart-area" data-chart="trend" role="img" aria-label="Verlauf der gewählten Merkmale, auf ihre eigene Skala normiert"></div>
         <p class="info-note" data-part="note" ${m.v.period === "jahr" ? "" : "hidden"}>${esc(Data.TEXTS.yearNote)}</p>
         <div data-part="peek">${this.peekHtml(m)}</div>
+        <div class="chips chips--row" data-part="chips" role="group" aria-label="Merkmale anzeigen, höchstens 3 gleichzeitig">${this.chipsHtml(m)}</div>
       </section>
 
-      <section class="card">
-        <p class="card__title">Merkmale anzeigen <span>max. 3 gleichzeitig</span></p>
-        <div class="chips" data-part="chips">${this.chipsHtml(m)}</div>
-      </section>`;
+      <div class="stats stats--verlauf" data-part="stats">${this.statsHtml(m)}</div>
+      <section class="card insight insight--verlauf" data-part="insight">${this.insightHtml(m)}</section>`;
   },
 
   mount(root) {
@@ -1202,6 +1229,8 @@ const VerlaufView = {
     $('[data-part="note"]', root).hidden = m.v.period !== "jahr";
     $('[data-part="peek"]', root).innerHTML = this.peekHtml(m);
     $('[data-part="chips"]', root).innerHTML = this.chipsHtml(m);
+    $('[data-part="stats"]', root).innerHTML = this.statsHtml(m);
+    $('[data-part="insight"]', root).innerHTML = this.insightHtml(m);
     $$('input[name="period"]', root).forEach((r) => { r.checked = r.value === m.v.period; });
     Charts.updateLine(this.chart, this.chartOpts(m));
     return true;

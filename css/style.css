@@ -317,11 +317,10 @@ svg.icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: no
 .stat__label { font-size: .6875rem; font-weight: 600; color: var(--c-muted); }
 .stat__value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
 .stat__delta { font-size: .6875rem; color: var(--c-muted); }
-.stat__delta.is-up { color: var(--c-critical); }
 
 .insight { font-size: .875rem; }
 .insight b { color: var(--c-primary-dark); }
-.insight__note { font-size: .6875rem; color: var(--c-faint); margin-top: 6px; }
+.insight__note { font-size: .6875rem; color: var(--c-muted); margin-top: 6px; }
 
 /* =========================================================
    App-Shell (M2): Start, Anmeldung, Formulare, Overlays
@@ -593,3 +592,23 @@ body.has-overlay { overflow: hidden; }
 .timeline { position: relative; height: 44px; background: var(--c-primary-soft); border-radius: 10px; margin-top: 4px; }
 .timeline__mark { position: absolute; top: 8px; bottom: 8px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--c-primary); }
 .timeline__axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--c-muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+/* Verlauf: Merkmal-Chips einzeilig, seitlich wischen (damit die Wochenansicht ohne Scrollen passt) */
+.chips--row {
+  flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+  margin: 10px -14px 0; padding: 0 14px 2px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.chips--row::-webkit-scrollbar { display: none; }
+.chips--row .chip-btn { flex: none; }
+.stat__delta { white-space: nowrap; }
+
+/* Kennzahlen: Werte auf gleicher Höhe, auch wenn ein Label umbricht */
+.stats--verlauf { margin-top: 10px; }
+.stats--verlauf .stat { display: flex; flex-direction: column; padding: 9px 10px; }
+.stats--verlauf .stat__value { margin-top: auto; padding-top: 2px; }
+.insight--verlauf { margin-top: 10px; padding: 12px 14px; }
+.screen:has(.verlauf-marker) .chart-head { margin-bottom: 0; }
+.screen:has(.verlauf-marker) .day-peek { margin-top: 6px; }
+.screen:has(.verlauf-marker) .chips--row { margin-top: 8px; }
