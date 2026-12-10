@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f766e"/>
+  <!-- stilisierte Lunge mit Luftröhre -->
+  <g fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 104v152"/>
+    <path d="M256 216c-24 0-40 16-40 40"/>
+    <path d="M256 216c24 0 40 16 40 40"/>
+    <path d="M216 176c-56 8-100 76-100 172 0 34 22 52 52 46l48-10V176z"/>
+    <path d="M296 176c56 8 100 76 100 172 0 34-22 52-52 46l-48-10V176z"/>
+  </g>
+</svg>
